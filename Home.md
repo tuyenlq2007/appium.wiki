@@ -13,45 +13,46 @@ Install android sdk
 	cd C:\Users\tuyen.lequang\AppData\Local\Android\Sdk\platform-tools
 		adb devices
 		get device name
-	provide the correct set of Desired Capabilities (most important)
-		{
-		  "platformName": "Android",
-		  "appium:platformVersion": "9.0",
-		  "appium:deviceName": "emulator-5554",
-		  "appium:appPackage": "com.uat.topenfintech",
-		  "appium:appActivity": "com.uat.topenfintech.MainActivity"
-		}
-
+	
 	real device
 		start usb debugging mode
 			about > build number > tab 7 times
+			
 	get apk info
 		http://www.automationtestinghub.com/apppackage-and-appactivity-name/
 		install APK info
 		
 ##Inspect element##
-
+#Appium Desktop Inspector
+Install appium inspector
+	get UI inspect
+		using cloud device
+			Browserstack: https://app-live.browserstack.com/dashboard#os=android&os_version=8.0&device=Samsung+Galaxy+Tab+S3&zoom_to_fit=true&full_screen=true&speed=1
+		install appium inspector https://github.com/appium/appium-inspector/releases
+		https://support.testsigma.com/support/solutions/articles/32000025611-using-appium-desktop-to-inspect-mobile-web-canvas-app-from-browserstack	
+		
+		provide the correct set of Desired Capabilities (most important)
+		
+		Remote Host: 127.0.0.1
+		Remote Port: 4723
+		Remote Path: /wd/hub
+		Desired Capabilities
+		{
+		  "platformName": "Android",
+		  "appium:platformVersion": 9,
+		  "appium:deviceName": "AIB00308798",
+		  "appium:appPackage": "com.android.calculator2",
+		  "appium:appActivity": "com.android.calculator2.Calculator"
+		}
+		
 Clound: Browserstack; Appium Desktop Inspector and UIAutomatorViewer
 
 	#UIAutomatorViewer
 	C:\Users\tuyen.lequang\AppData\Local\Android\Sdk\tools\bin
 	uiautomatorviewer.bat
 
-	#Appium Desktop Inspector
-	get UI inspect
-		using cloud device
-			Browserstack: https://app-live.browserstack.com/dashboard#os=android&os_version=8.0&device=Samsung+Galaxy+Tab+S3&zoom_to_fit=true&full_screen=true&speed=1
-		install appium inspector https://github.com/appium/appium-inspector/releases
-		https://support.testsigma.com/support/solutions/articles/32000025611-using-appium-desktop-to-inspect-mobile-web-canvas-app-from-browserstack	
-		provide the correct set of Desired Capabilities (most important)
-		{  "device": "emulator-5554",  "os_version": "9.0",  "app": "c:\\fintech.apk"}
-		{
-		  "platformName": "Android",
-		  "appium:platformVersion": "9.0",
-		  "appium:deviceName": "emulator-5554",
-		  "appium:appPackage": "com.uat.topenfintech",
-		  "appium:appActivity": "com.uat.topenfintech.MainActivity"
-		}
+	
+
 ##########################################################
 
 create appium test 
